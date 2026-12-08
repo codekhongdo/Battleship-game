@@ -3,6 +3,17 @@ import pygame
 import datetime
 import os
 import sys
+
+BASE_DIR = os.path.dirname(os.path.abspath(
+    sys.executable if getattr(sys, "frozen", False) else __file__
+))
+HISTORY_PATH = os.path.join(BASE_DIR, "history.txt")
+
+
+def asset_path(relative_path):
+    return os.path.join(BASE_DIR, relative_path)
+
+
 pygame.init()
 pygame.mixer.init()
 #SET UP MÀN HÌNH
@@ -16,16 +27,16 @@ WINDOW_WIDTH_PLAYING = SCREEN_SIZE * 2
 WINDOW_HEIGHT_PLAYING = HEADER_Y + SCREEN_SIZE + MARGIN_BOTTOM
 screen = pygame.display.set_mode((SCREEN_SIZE, SCREEN_SIZE+MARGIN_BOTTOM))
 pygame.display.set_caption("BATLLESHIP")
-icon=pygame.image.load('image\icon.webp')
+icon=pygame.image.load(asset_path('image/icon.webp'))
 pygame.display.set_icon(icon)
 
 # music
 sound_on=True
 btn_sound_menu = pygame.Rect(150, 450, 250, 40)
-pygame.mixer.music.load('music\music_game.mp3')
+pygame.mixer.music.load(asset_path('music/music_game.mp3'))
 pygame.mixer.music.set_volume(0.3)
 pygame.mixer.music.play(-1)
-sound_explosion = pygame.mixer.Sound("music\shot_music.flac")
+sound_explosion = pygame.mixer.Sound(asset_path("music/shot_music.flac"))
 sound_explosion.set_volume(0.7)
 
 
@@ -42,7 +53,7 @@ current_direction = 'H'
 game_state = "INPUT_NAME"
 user_name = ""
 active = False
-Background_input=pygame.image.load('image\Background.PNG')
+Background_input=pygame.image.load(asset_path('image/Background.png'))
 Background_input=pygame.transform.scale(Background_input,(SCREEN_SIZE,SCREEN_SIZE+MARGIN_BOTTOM))
 input_rect = pygame.Rect(150, 180, 250, 30)
 btn_easyAI=pygame.Rect(150,250,250,30)
@@ -61,7 +72,7 @@ font_lable=pygame.font.SysFont('Arial',26,bold=True)
 font_texts=pygame.font.SysFont('Arial',12,bold=True)
 
 # Set up Place ship
-water_image = pygame.image.load('image\Water.png')
+water_image = pygame.image.load(asset_path('image/Water.png'))
 water_image = pygame.transform.scale(water_image, (CELL_SIZE, CELL_SIZE))
 font = pygame.font.SysFont('Arial', 24, bold=True)
 columns = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
@@ -104,13 +115,13 @@ def Draw_AI_ship():
             rd = 'S' if idx == 4 else random.choice(['H', 'V']) 
             if Player2.board.place_ship(ship, rx, ry, rd):
                 placed = True
-hit_image=pygame.image.load('image\Fire.png')
+hit_image=pygame.image.load(asset_path('image/Fire.png'))
 hit_image=pygame.transform.scale(hit_image,(CELL_SIZE,CELL_SIZE))
-miss_image=pygame.image.load('image\miss.png')
+miss_image=pygame.image.load(asset_path('image/miss.png'))
 miss_image=pygame.transform.scale(miss_image,(CELL_SIZE,CELL_SIZE))
-avatar_player=pygame.image.load('image/Player 1.png')
+avatar_player=pygame.image.load(asset_path('image/Player 1.png'))
 avatar_player = pygame.transform.scale(avatar_player, (70, 70))
-avatar_ai = pygame.image.load('image\AI.jpg')
+avatar_ai = pygame.image.load(asset_path('image/AI.jpg'))
 avatar_ai = pygame.transform.scale(avatar_ai, (70, 70))
 def Draw_Hits_Misses(offset_x,offset_y, board):
     if board is not None:
@@ -134,15 +145,15 @@ def save_history(player_name, ai_level, result):
     time_str = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
     record = f"[{time_str}] {player_name} vs {ai_name} - Kết quả: {result}\n"
     try:
-        with open("history.txt", "a", encoding="utf-8") as f:
+        with open(HISTORY_PATH, "a", encoding="utf-8") as f:
             f.write(record)
     except Exception as e:
         print("Lỗi lưu lịch sử:", e)
 def read_history():
     try:
-        if not os.path.exists("history.txt"):
+        if not os.path.exists(HISTORY_PATH):
             return []
-        with open("history.txt", "r", encoding="utf-8") as f:
+        with open(HISTORY_PATH, "r", encoding="utf-8") as f:
             lines = f.readlines()
         return [line.strip() for line in lines[-10:]] 
     except Exception as e:
@@ -295,7 +306,7 @@ while True:
                 if btn_back.collidepoint(event.pos):
                     game_state = "INPUT_NAME"
                 elif btn_clear_history.collidepoint(event.pos):
-                    open("history.txt", "w", encoding="utf-8").close()
+                    open(HISTORY_PATH, "w", encoding="utf-8").close()
                     history_data = []
 # VẼ NÊN MÀN HÌNH GAME
 

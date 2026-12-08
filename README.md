@@ -126,16 +126,22 @@ grid_y=(mouse_y-MARGIN)//CELL_SIZE
 ---
 
 ## 🚀 8. HƯỚNG DẪN KHỞI CHẠY (HOW TO RUN)
+
+### Chơi từ GitHub Release (Windows)
+1. Tải file `Battleship-vX.X.X-Windows.zip` trong mục **Assets** của Release.
+2. Giải nén toàn bộ ZIP vào một thư mục; không tách file EXE khỏi các thư mục đi kèm.
+3. Chạy `Battleship_gui.exe`. Không cần cài Python hay thư viện.
+
+ZIP gồm một file EXE, một thư mục `image` và một thư mục `music`.
+
+### Chạy từ mã nguồn
 **Yêu cầu hệ thống:** Python 3.10+
-**Cài đặt thư viện:**
-``` bash
+
+```bash
 pip install pygame numpy
-```
-**Khởi chạy Giao diện chính:**
-``` bash
 python Battleship_gui.py
 ```
-(Trò chơi cũng cung cấp file console_game.py nếu muốn kiểm thử logic tĩnh trên Terminal)
+(Trò chơi cũng cung cấp file `console_game.py` để kiểm thử logic trên Terminal.)
 
 **VIDEO DEMO:**
 (https://drive.google.com/file/d/1NDc1NYIEIMna6Fvv8wkoWWnvSEfb35sZ/view?usp=drive_link)
